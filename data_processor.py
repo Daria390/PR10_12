@@ -207,7 +207,10 @@ class DataProcessor:
             lines.append(f"  {name}: {round(value, 2)}")
         lines.append("")
         lines.append("Продажі за регіонами:")
-        lines.append(by_region.to_string())
+        lines.append(f" {'Регіон':<10}{'Кількість':>10}{'Сума':>15}{'Середнє':>12}")
+        for region_name, row in by_region.iterrows():
+            lines.append(f" {region_name:<10}{int(row['Кількість']):>10}{row['Сума']:>15.2f}{row['Середнє']:>12.2f}")
         with open(path, "w", encoding="utf-8") as file:
             file.write("\n".join(lines))
         return path
+
