@@ -1,0 +1,7 @@
+{
+    "data_file": "data/sales.csv",
+    "output_dir": "output",
+    "chart_width": 560,
+    "chart_height": 380,
+    "hist_bins": 20
+}
